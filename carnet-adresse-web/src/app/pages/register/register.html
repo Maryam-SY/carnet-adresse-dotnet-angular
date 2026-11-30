@@ -1,0 +1,52 @@
+<section class="auth-card">
+  <h1>Créer un compte</h1>
+  <p class="muted">Quelques secondes et votre carnet est prêt.</p>
+
+  @if (error(); as message) {
+    <p class="alert alert-error" role="alert">{{ message }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span>Nom d'utilisateur</span>
+      <input type="text" formControlName="username" autocomplete="username" autofocus />
+      @if (form.controls.username.touched && form.controls.username.hasError('required')) {
+        <small class="field-error">Le nom d'utilisateur est obligatoire.</small>
+      } @else if (form.controls.username.touched && form.controls.username.hasError('pattern')) {
+        <small class="field-error">Lettres, chiffres et . _ &#64; + - uniquement (pas d'espace).</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Email</span>
+      <input type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="field-error">Saisissez une adresse email valide.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Mot de passe</span>
+      <input type="password" formControlName="password" autocomplete="new-password" />
+    </label>
+    <ul class="password-rules" aria-label="Règles du mot de passe">
+      @for (rule of rules(); track rule.label) {
+        <li [class.ok]="rule.ok">{{ rule.ok ? '✓' : '•' }} {{ rule.label }}</li>
+      }
+    </ul>
+
+    <label class="field">
+      <span>Confirmer le mot de passe</span>
+      <input type="password" formControlName="confirm" autocomplete="new-password" />
+      @if (form.controls.confirm.touched && form.hasError('mismatch')) {
+        <small class="field-error">Les mots de passe ne correspondent pas.</small>
+      }
+    </label>
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+      {{ loading() ? 'Création…' : 'Créer mon compte' }}
+    </button>
+  </form>
+
+  <p class="auth-switch">Déjà inscrit ? <a routerLink="/login">Se connecter</a></p>
+</section>

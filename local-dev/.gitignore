@@ -1,0 +1,4 @@
+# Fichiers locaux contenant des secrets : jamais dans git
+db.env
+*.sql
+test-account.txt

@@ -1,0 +1,17 @@
+<header class="topbar">
+  <a routerLink="/" class="brand">
+    <span class="brand-mark" aria-hidden="true">@</span>
+    Carnet d'adresses
+  </a>
+
+  @if (auth.isLoggedIn()) {
+    <nav class="topbar-user">
+      <span class="user-chip" title="Connecté">{{ auth.username() }}</span>
+      <button type="button" class="btn btn-small" (click)="auth.logout()">Déconnexion</button>
+    </nav>
+  }
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>

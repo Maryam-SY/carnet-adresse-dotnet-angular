@@ -1,0 +1,3 @@
+* text=auto
+# Scripts exécutés dans le conteneur Linux : toujours en LF
+*.sh text eol=lf

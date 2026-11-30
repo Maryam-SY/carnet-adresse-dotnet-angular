@@ -1,0 +1,84 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Mes contacts</h1>
+      @if (!loading()) {
+        <p class="muted">{{ contacts().length }} contact{{ contacts().length > 1 ? 's' : '' }}</p>
+      }
+    </div>
+    <a routerLink="/contacts/new" class="btn btn-primary">+ Nouveau contact</a>
+  </header>
+
+  @if (notice(); as message) {
+    <p class="alert alert-success" role="status">
+      {{ message }}
+      <button type="button" class="alert-close" aria-label="Fermer" (click)="notice.set(null)">×</button>
+    </p>
+  }
+  @if (error(); as message) {
+    <p class="alert alert-error" role="alert">
+      {{ message }}
+      <button type="button" class="btn-ghost btn-small" (click)="load()">Réessayer</button>
+    </p>
+  }
+
+  @if (contacts().length > 0) {
+    <input
+      type="search"
+      class="search"
+      placeholder="Rechercher par nom, email, téléphone ou ville…"
+      aria-label="Rechercher un contact"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
+  }
+
+  @if (loading()) {
+    <p class="empty muted">Chargement des contacts…</p>
+  } @else if (contacts().length === 0 && !error()) {
+    <div class="empty">
+      <p><strong>Votre carnet est vide.</strong></p>
+      <p class="muted">Ajoutez votre premier contact pour commencer.</p>
+      <a routerLink="/contacts/new" class="btn btn-primary">Ajouter un contact</a>
+    </div>
+  } @else if (filtered().length === 0 && contacts().length > 0) {
+    <p class="empty muted">Aucun contact ne correspond à « {{ search() }} ».</p>
+  } @else {
+    <ul class="contact-list">
+      @for (contact of filtered(); track contact.id) {
+        <li class="contact-card">
+          <div class="avatar" aria-hidden="true">{{ initials(contact.nomPrenom) }}</div>
+
+          <div class="contact-info">
+            <strong class="contact-name">{{ contact.nomPrenom }}</strong>
+            <a class="contact-line" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+            <a class="contact-line" [href]="'tel:' + contact.telephone">{{ contact.telephone }}</a>
+            @if (contact.localization) {
+              <span class="contact-line muted">{{ contact.localization }}</span>
+            }
+          </div>
+
+          <div class="contact-actions">
+            @if (confirmId() === contact.id) {
+              <span class="confirm-text">Supprimer ?</span>
+              <button
+                type="button"
+                class="btn btn-danger btn-small"
+                [disabled]="deletingId() === contact.id"
+                (click)="remove(contact)"
+              >
+                {{ deletingId() === contact.id ? '…' : 'Oui' }}
+              </button>
+              <button type="button" class="btn btn-small" (click)="confirmId.set(null)">Non</button>
+            } @else {
+              <a class="btn btn-small" [routerLink]="['/contacts', contact.id, 'edit']">Modifier</a>
+              <button type="button" class="btn btn-small btn-danger-outline" (click)="confirmId.set(contact.id)">
+                Supprimer
+              </button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

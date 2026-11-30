@@ -1,0 +1,49 @@
+<section class="auth-card">
+  <h1>Connexion</h1>
+  <p class="muted">Accédez à votre carnet d'adresses.</p>
+
+  @if (registered()) {
+    <p class="alert alert-success" role="status">Compte créé ! Vous pouvez vous connecter.</p>
+  }
+  @if (expired()) {
+    <p class="alert alert-info" role="status">Votre session a expiré, reconnectez-vous.</p>
+  }
+  @if (error(); as message) {
+    <p class="alert alert-error" role="alert">{{ message }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span>Nom d'utilisateur</span>
+      <input type="text" formControlName="username" autocomplete="username" autofocus />
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <small class="field-error">Le nom d'utilisateur est obligatoire.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Mot de passe</span>
+      <div class="input-with-action">
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <button type="button" class="btn-ghost btn-small" (click)="showPassword.set(!showPassword())">
+          {{ showPassword() ? 'Masquer' : 'Afficher' }}
+        </button>
+      </div>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="field-error">Le mot de passe est obligatoire.</small>
+      }
+    </label>
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+      {{ loading() ? 'Connexion…' : 'Se connecter' }}
+    </button>
+  </form>
+
+  <p class="auth-switch">
+    Pas encore de compte ? <a routerLink="/register">Créer un compte</a>
+  </p>
+</section>
